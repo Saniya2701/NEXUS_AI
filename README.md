@@ -276,15 +276,10 @@ Open http://127.0.0.1:8000. Full steps and troubleshooting: [RUN_ME_FIRST.md](RU
 | `HOST`, `PORT` | `127.0.0.1`, 8000 | Server address |
 | `CORS_ORIGINS` | local port 8000 | Allowed browser origins; their host names are also accepted |
 
-## 15. Getting a Gemini API key
-
-1. Sign in at https://aistudio.google.com/apikey and create an API key.
-2. Put it in `.env` as `GEMINI_API_KEY=your_key_here`, without quotes.
-3. Restart `python run.py`. The top bar should show **Live** and the model name.
 
 Never commit or share `.env`. If the model name is not accepted, set `GEMINI_MODEL` to one listed at https://ai.google.dev/gemini-api/docs/models.
 
-## 16. Running
+## 15. Running
 
 ```powershell
 python run.py
@@ -292,7 +287,7 @@ python run.py
 
 Create an account on the Sign Up page and save the recovery code. Press `Ctrl+C` to stop.
 
-## 17. Testing
+## 16. Testing
 
 ```powershell
 python -m pytest -rs
@@ -300,7 +295,7 @@ python -m pytest -rs
 
 The tests cover accounts, sessions, protected routes, conversation separation and cross-user denial, security limits, the three tools, real MCP communication with the server process, the agents, the orchestrator, uploads, and the Gemini SDK against a local stub server. Two tests marked `live` need real internet search or a real key and are reported as skipped when unavailable.
 
-## 18. Example queries
+## 17. Example queries
 
 - Calculate 15% of 25000.
 - Find recent information about AI agents.
@@ -308,7 +303,7 @@ The tests cover accounts, sessions, protected routes, conversation separation an
 - Research the benefits of Python and calculate 20% of 5000.
 - Hello, how are you?
 
-## 19. API endpoints
+## 18. API endpoints
 
 All paths except health, register, login, recover and logout need the session cookie.
 
