@@ -277,8 +277,6 @@ Open http://127.0.0.1:8000. Full steps and troubleshooting: [RUN_ME_FIRST.md](RU
 | `CORS_ORIGINS` | local port 8000 | Allowed browser origins; their host names are also accepted |
 
 
-Never commit or share `.env`. If the model name is not accepted, set `GEMINI_MODEL` to one listed at https://ai.google.dev/gemini-api/docs/models.
-
 ## 15. Running
 
 ```powershell
