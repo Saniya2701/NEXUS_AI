@@ -1,0 +1,11 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+storage/*
+!storage/.gitkeep
+data/*
+!data/.gitkeep
+!data/sample_project_brief.md

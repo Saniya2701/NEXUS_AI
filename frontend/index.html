@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXUS AI | Multi-Agent Intelligent Assistant</title>
+  <meta name="description" content="NEXUS AI coordinates specialized AI agents and MCP tools in one workspace.">
+  <link rel="icon" href="/static/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div id="landing">
+    <header class="site-nav">
+      <a class="brand" href="#home"><img src="/static/assets/logo.svg" alt=""><span>NEXUS <b>AI</b></span></a>
+      <button class="icon-button nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span data-icon="menu"></span></button>
+      <nav id="site-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#/login" data-guest hidden>Login</a>
+        <a class="button primary small" href="#/signup" data-guest hidden>Sign Up</a>
+        <a class="button primary small" href="#/app/overview" data-member hidden>Open Dashboard</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="hero-name">One Intelligent Workspace. Multiple Specialized Agents.</p>
+        <h1>Intelligence That <em>Works Together.</em></h1>
+        <p class="hero-text">Meet your intelligent multi-agent assistant. Research information, execute tasks and generate meaningful results through specialized AI agents and connected tools.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#/app/assistant">Launch Assistant <span data-icon="arrow-right"></span></a>
+          <a class="button ghost" href="#how-it-works">Explore How It Works</a>
+        </div>
+        <ul class="hero-facts"><li><strong>3</strong>specialized agents</li><li><strong>3</strong>MCP tools</li><li><strong>1</strong>traceable workflow</li></ul>
+      </div>
+      <div class="hero-robot" id="hero-robot"></div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head"><h2>Built for work that needs more than one step</h2><p>Each capability maps to a real part of the system.</p></div>
+      <div class="feature-grid">
+          <article class="feature f-wide"><span class="feature-icon" data-icon="brain-circuit"></span><h3>Multi-Agent Intelligence</h3><p>Three specialists share the work. One plans, one runs tools and one writes the answer, so each step stays focused and easy to follow.</p></article>
+          <article class="feature f-wide"><span class="feature-icon" data-icon="route"></span><h3>Intelligent Task Orchestration</h3><p>A central orchestrator splits a request into tasks, passes each result to the next agent and records what happened at every step.</p></article>
+          <article class="feature "><span class="feature-icon" data-icon="plug"></span><h3>MCP Tool Integration</h3><p>Tools live in a separate server and are discovered and called through the Model Context Protocol.</p></article>
+          <article class="feature "><span class="feature-icon" data-icon="messages-square"></span><h3>Context-Aware Responses</h3><p>Each conversation keeps its own history, and your uploaded documents give the agents the context for follow-up questions.</p></article>
+          <article class="feature "><span class="feature-icon" data-icon="globe"></span><h3>Real-Time Information Retrieval</h3><p>Web search brings in current pages with titles, links and descriptions you can check.</p></article>
+      </div>
+    </section>
+
+    <section class="section dark" id="architecture">
+      <div class="section-head"><h2>Architecture</h2><p>The browser talks to FastAPI. The orchestrator coordinates the agents. Tools run in a separate MCP server process.</p></div>
+      <div class="arch">
+        <div class="arch-box"><span data-icon="message-square"></span><strong>Web Interface</strong><small>HTML, CSS, JavaScript, Three.js</small></div>
+        <div class="arch-link"><span>REST and event stream</span></div>
+        <div class="arch-box arch-core">
+          <span data-icon="server"></span><strong>FastAPI Application</strong><small>Central Orchestrator</small>
+          <div class="arch-agents"><i>Research</i><i>Execution</i><i>Response</i></div>
+        </div>
+        <div class="arch-link"><span>MCP over stdio</span></div>
+        <div class="arch-box">
+          <span data-icon="plug"></span><strong>MCP Server</strong><small>Separate local process</small>
+          <div class="arch-agents"><i>web_search</i><i>calculator</i><i>file_reader</i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="section-head"><h2>How It Works</h2><p>Every request follows the same visible path.</p></div>
+      <ol class="flow">
+          <li><span class="flow-node" data-icon="message-square"></span><strong>User Request</strong><small>You ask in plain language</small></li>
+          <li><span class="flow-node" data-icon="brain-circuit"></span><strong>Research Agent</strong><small>Builds a structured plan</small></li>
+          <li><span class="flow-node" data-icon="workflow"></span><strong>Execution Agent</strong><small>Prepares the tool calls</small></li>
+          <li><span class="flow-node" data-icon="plug"></span><strong>MCP Tools</strong><small>Search, calculate, read</small></li>
+          <li><span class="flow-node" data-icon="messages-square"></span><strong>Response Agent</strong><small>Combines the results</small></li>
+          <li><span class="flow-node" data-icon="circle-check"></span><strong>Final Answer</strong><small>Returned with its trace</small></li>
+      </ol>
+    </section>
+
+    <section class="section tinted" id="agents">
+      <div class="section-head"><h2>Meet the three agents</h2><p>Each one has its own system prompt and a single clear job.</p></div>
+      <div class="agent-grid">
+          <article class="agent-card"><span class="feature-icon" data-icon="brain-circuit"></span><h3>Research Agent</h3><p>Decides what needs to happen.</p><ul><li><span data-icon="check"></span>Reads the intent behind a request</li><li><span data-icon="check"></span>Splits complex requests into tasks</li><li><span data-icon="check"></span>Chooses tools and their inputs</li><li><span data-icon="check"></span>Returns a validated JSON plan</li></ul></article>
+          <article class="agent-card"><span class="feature-icon" data-icon="workflow"></span><h3>Execution Agent</h3><p>Gets the work done through MCP.</p><ul><li><span data-icon="check"></span>Discovers tools on the MCP server</li><li><span data-icon="check"></span>Prepares arguments for each call</li><li><span data-icon="check"></span>Executes calls and handles failures</li><li><span data-icon="check"></span>Collects structured results</li></ul></article>
+          <article class="agent-card"><span class="feature-icon" data-icon="messages-square"></span><h3>Response Agent</h3><p>Turns results into an answer.</p><ul><li><span data-icon="check"></span>Reads the request, plan and results</li><li><span data-icon="check"></span>Writes one consolidated reply</li><li><span data-icon="check"></span>Cites sources from web search</li><li><span data-icon="check"></span>States limitations honestly</li></ul></article>
+      </div>
+    </section>
+
+    <section class="section" id="technology">
+      <div class="section-head"><h2>Technology</h2></div>
+      <ul class="tech-list"><li><strong>Python</strong><span>Application language</span></li><li><strong>FastAPI</strong><span>Backend and API</span></li><li><strong>Gemini API</strong><span>Agent reasoning</span></li><li><strong>MCP</strong><span>Tool protocol</span></li><li><strong>Three.js</strong><span>3D assistant</span></li><li><strong>JavaScript</strong><span>Web interface</span></li></ul>
+    </section>
+
+    <footer class="site-footer">
+      <div><a class="brand" href="#home"><img src="/static/assets/logo.svg" alt=""><span>NEXUS <b>AI</b></span></a><p>A multi-agent intelligent assistant that plans, runs tools through MCP and explains the result.</p></div>
+      <p>Python, FastAPI, Google Gemini API, Model Context Protocol, Three.js</p>
+    </footer>
+  </div>
+
+  <div id="auth" hidden>
+    <aside class="auth-visual">
+      <a class="brand" href="#home"><img src="/static/assets/logo.svg" alt=""><span>NEXUS <b>AI</b></span></a>
+      <div class="auth-robot" id="auth-robot"></div>
+      <h2>One Intelligent Workspace.<br>Multiple Specialized Agents.</h2>
+      <p>Research, calculate and read documents through three coordinated agents and real MCP tools.</p>
+    </aside>
+    <main class="auth-main">
+      <a class="auth-back" href="#home">Back to home</a>
+      <div class="auth-card">
+        <h1 id="auth-title"></h1>
+        <p id="auth-subtitle"></p>
+        <p class="notice" id="auth-notice" role="status" hidden></p>
+
+        <div data-auth-page="login">
+          <form id="login-form" class="form" novalidate>
+            <label><span>Email address</span><input id="login-email" name="email" type="email" autocomplete="username" ></label>
+            <label><span>Password</span><span class="password-box"><input id="login-password" name="password" type="password" data-password autocomplete="current-password" maxlength="128" ><button type="button" data-toggle="login-password" aria-label="Show password"><span data-icon="eye"></span></button></span></label>
+            <div class="form-row"><label class="check"><input type="checkbox" name="remember"><span>Remember me on this device for 30 days</span></label><a href="#/forgot">Forgot password?</a></div>
+            <p class="form-error" role="alert" hidden></p>
+            <button type="submit" class="button primary">Login</button>
+          </form>
+          <p class="auth-switch">New to NEXUS AI? <a href="#/signup">Sign Up</a></p>
+        </div>
+
+        <div data-auth-page="signup">
+          <form id="signup-form" class="form" novalidate>
+            <label><span>Full name</span><input id="signup-name" name="full_name" type="text" autocomplete="name" maxlength="80"></label>
+            <label><span>Email address</span><input id="signup-email" name="email" type="email" autocomplete="username" ></label>
+            <label><span>Password</span><span class="password-box"><input id="signup-password" name="password" type="password" data-password autocomplete="new-password" maxlength="128" ><button type="button" data-toggle="signup-password" aria-label="Show password"><span data-icon="eye"></span></button></span></label>
+            <label><span>Confirm password</span><span class="password-box"><input id="signup-confirm" name="confirm_password" type="password" data-password autocomplete="new-password" maxlength="128" ><button type="button" data-toggle="signup-confirm" aria-label="Show password"><span data-icon="eye"></span></button></span></label>
+            <small class="hint">At least 8 characters, with a letter and a number.</small>
+            <label class="check"><input type="checkbox" name="remember"><span>Remember me on this device for 30 days</span></label>
+            <p class="form-error" role="alert" hidden></p>
+            <button type="submit" class="button primary">Create Account</button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="#/login">Login</a></p>
+        </div>
+
+        <div data-auth-page="forgot">
+          <form id="forgot-form" class="form" novalidate>
+            <label><span>Email address</span><input id="forgot-email" name="email" type="email" autocomplete="username" ></label>
+            <label><span>Recovery code</span><input id="forgot-code" name="recovery_code" type="text" autocomplete="off" maxlength="64" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"></label>
+            <label><span>New password</span><span class="password-box"><input id="forgot-password" name="new_password" type="password" data-password autocomplete="new-password" maxlength="128" ><button type="button" data-toggle="forgot-password" aria-label="Show password"><span data-icon="eye"></span></button></span></label>
+            <label><span>Confirm new password</span><span class="password-box"><input id="forgot-confirm" name="confirm_password" type="password" data-password autocomplete="new-password" maxlength="128" ><button type="button" data-toggle="forgot-confirm" aria-label="Show password"><span data-icon="eye"></span></button></span></label>
+            <p class="form-error" role="alert" hidden></p>
+            <button type="submit" class="button primary">Reset password</button>
+          </form>
+          <p class="auth-switch">Without the recovery code the password cannot be reset. <a href="#/login">Back to Login</a></p>
+        </div>
+
+        <div data-auth-page="recovery">
+          <code class="recovery-code" id="recovery-code"></code>
+          <div class="auth-actions">
+            <button type="button" class="button subtle" id="copy-recovery"><span data-icon="copy"></span>Copy code</button>
+            <button type="button" class="button primary" id="recovery-continue">I have saved it, continue</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="workspace" hidden>
+    <aside class="rail">
+      <a class="rail-brand" href="#home" title="Back to home"><img src="/static/assets/logo.svg" alt="NEXUS AI home"></a>
+      <nav aria-label="Workspace">
+        <a href="#/app/overview" class="rail-link" data-route="overview"><span data-icon="layout-dashboard"></span><span>Overview</span></a>
+        <a href="#/app/assistant" class="rail-link" data-route="assistant"><span data-icon="message-square"></span><span>AI Assistant</span></a>
+        <a href="#/app/activity" class="rail-link" data-route="activity"><span data-icon="activity"></span><span>Agent Activity</span></a>
+        <hr>
+        <a href="#/app/tools" class="rail-link" data-route="tools"><span data-icon="wrench"></span><span>MCP Tools</span></a>
+        <a href="#/app/documents" class="rail-link" data-route="documents"><span data-icon="folder-open"></span><span>Documents</span></a>
+        <a href="#/app/history" class="rail-link" data-route="history"><span data-icon="history"></span><span>Workflow History</span></a>
+        <hr>
+        <a href="#/app/settings" class="rail-link" data-route="settings"><span data-icon="settings"></span><span>Settings</span></a>
+        <a href="#/app/account" class="rail-link" data-route="account"><span data-icon="user"></span><span>Account</span></a>
+        <button type="button" class="rail-link" data-logout><span data-icon="log-out"></span><span>Logout</span></button>
+      </nav>
+    </aside>
+    <div class="workspace-main">
+      <header class="topbar">
+        <div><h1 id="view-title">Overview</h1><p id="view-subtitle"></p></div>
+        <div class="topbar-status"><span class="pill" id="mode-pill">Checking</span><span class="pill" id="mcp-pill">MCP</span><a class="user-chip" href="#/app/account"><span class="initials" data-initials></span><span data-first-name></span></a></div>
+      </header>
+      <div class="banner" id="mode-banner" hidden></div>
+
+      <main>
+        <section class="view" data-view="overview">
+          <div class="welcome">
+            <div class="welcome-copy">
+              <h2 id="greeting">Welcome to your workspace</h2>
+              <p>Ask a question, run a calculation, search the web or work with a document. The agents show each step as it happens.</p>
+              <button type="button" class="button primary" id="new-chat-overview" data-chat-new>New Chat <span data-icon="plus"></span></button>
+            </div>
+            <div class="welcome-robot" id="overview-robot"></div>
+          </div>
+          <div class="stats" id="stats"></div>
+          <div class="columns">
+            <div class="panel"><h3>Recent conversations</h3><div id="recent-chats"></div></div>
+            <div class="panel"><h3>Recent activity</h3><div id="recent-activity"></div></div>
+            <div class="panel"><h3>Available agents</h3><div id="overview-agents"></div></div>
+            <div class="panel"><h3>Available MCP tools</h3><div id="overview-tools"></div></div>
+          </div>
+          <div class="panel example-panel"><h3>Try an example in a new chat</h3><div class="examples example-list"></div></div>
+        </section>
+
+        <section class="view assistant-view" data-view="assistant">
+          <aside class="chat-sidebar panel" id="chat-sidebar">
+            <button type="button" class="button primary" id="new-chat"><span data-icon="plus"></span>New Chat</button>
+            <input type="search" id="chat-search" placeholder="Search chats" aria-label="Search chats">
+            <ul id="conversation-list"></ul>
+          </aside>
+          <div class="chat panel">
+            <div class="chat-head">
+              <button type="button" class="icon-button chats-toggle" id="toggle-chats" aria-label="Show chat list"><span data-icon="list"></span></button>
+              <h3 id="chat-title">New chat</h3>
+              <div class="chat-actions">
+                <button type="button" class="icon-button" data-chat-action="rename" title="Rename conversation" aria-label="Rename conversation"><span data-icon="pencil"></span></button>
+                <button type="button" class="icon-button" data-chat-action="clear" title="Clear messages" aria-label="Clear messages"><span data-icon="rotate-ccw"></span></button>
+                <button type="button" class="icon-button" data-chat-action="delete" title="Delete conversation" aria-label="Delete conversation"><span data-icon="trash-2"></span></button>
+              </div>
+            </div>
+            <div class="messages" id="messages" aria-live="polite"></div>
+            <form class="composer" id="composer">
+              <div class="attachment" id="attachment" hidden></div>
+              <div class="composer-row">
+                <button type="button" class="icon-button" id="attach-button" title="Upload a document" aria-label="Upload a document"><span data-icon="paperclip"></span></button>
+                <textarea id="prompt" rows="1" maxlength="4000" placeholder="Message NEXUS AI" aria-label="Message"></textarea>
+                <button type="submit" class="button primary" id="send-button"><span data-icon="send"></span><span class="send-label">Send</span></button>
+              </div>
+              <input type="file" id="attach-input" accept=".pdf,.txt,.md" hidden>
+              <small>Enter to send, Shift+Enter for a new line.</small>
+            </form>
+          </div>
+          <aside class="mission">
+            <div class="mission-robot"><div id="chat-robot"></div><p id="robot-caption">Ready</p></div>
+            <div class="panel"><h3>Agent execution</h3><div data-chat-pipeline></div></div>
+            <div class="panel"><h3>Tool activity</h3><div data-chat-tools></div></div>
+          </aside>
+        </section>
+
+        <section class="view" data-view="activity">
+          <div class="columns uneven">
+            <div class="panel"><div class="panel-head"><h3>Execution timeline</h3><small id="timeline-caption"></small></div><div data-timeline></div></div>
+            <div class="stack-panels"><div class="panel"><h3>Agent status</h3><div id="activity-agents"></div></div><div class="panel"><h3>Tool activity</h3><div id="activity-tools"></div></div></div>
+          </div>
+          <h3 class="block-title">Agents and their system prompts</h3>
+          <div class="agent-grid" id="agent-details"></div>
+        </section>
+
+        <section class="view" data-view="tools">
+          <div class="view-actions"><p>Discovered live from the MCP server with <code>list_tools</code>. Each form below runs <code>call_tool</code>.</p><button class="button subtle" id="refresh-tools"><span data-icon="rotate-ccw"></span>Rediscover tools</button></div>
+          <div class="tool-grid" id="tool-grid"></div>
+        </section>
+
+        <section class="view" data-view="documents">
+          <label class="dropzone" id="dropzone">
+            <span class="feature-icon" data-icon="upload"></span>
+            <strong>Drop a document here or choose a file</strong>
+            <small id="upload-limit">PDF, TXT or MD</small>
+            <input type="file" id="upload-input" accept=".pdf,.txt,.md">
+          </label>
+          <div class="upload-status" id="upload-status" hidden><div class="progress"><i></i></div><p></p></div>
+          <div class="panel"><h3>Documents</h3><div id="document-list"></div></div>
+          <div class="panel" id="preview-panel" hidden><div class="panel-head"><h3 id="preview-title"></h3><button class="icon-button" id="close-preview" aria-label="Close preview"><span data-icon="x"></span></button></div><pre id="preview-text"></pre></div>
+        </section>
+
+        <section class="view" data-view="history">
+          <div class="view-actions"><p>Your latest 50 workflows, saved in the local database.</p><button class="button subtle" id="clear-history"><span data-icon="trash-2"></span>Clear history</button></div>
+          <div id="history-list"></div>
+        </section>
+
+        <section class="view" data-view="settings">
+          <div class="columns">
+            <div class="panel"><div class="panel-head"><h3>System status</h3><button class="button subtle small" id="refresh-status"><span data-icon="rotate-ccw"></span>Refresh</button></div><dl id="system-status"></dl></div>
+            <div class="panel"><h3>Preferences</h3><label class="switch-row"><span><strong>Animated 3D robot</strong><small>Turn off to use the lightweight CSS robot.</small></span><input type="checkbox" id="pref-robot"><i></i></label><label class="switch-row"><span><strong>Execution details in chat</strong><small>Show tool badges and the workflow trace under replies.</small></span><input type="checkbox" id="pref-trace"><i></i></label></div>
+            <div class="panel"><h3>Gemini API key</h3><p>For safety the key is never entered or shown in the browser. Add it to the <code>.env</code> file as <code>GEMINI_API_KEY</code>, then restart the application. Set <code>DEMO_MODE=auto</code> to switch to live mode automatically when a key exists.</p></div>
+          </div>
+        </section>
+        <section class="view" data-view="account">
+          <div class="profile panel"><span class="initials large" data-initials></span><div><h2 id="account-name"></h2><p id="account-email"></p></div><button type="button" class="button subtle" data-logout><span data-icon="log-out"></span>Logout</button></div>
+          <div class="columns">
+            <div class="panel"><h3>Account information</h3><dl id="account-details"></dl></div>
+            <div class="panel"><h3>Edit profile</h3><form id="profile-form" class="form" novalidate><label><span>Full name</span><input id="profile-name" name="full_name" type="text" autocomplete="name" maxlength="80"></label><p class="form-error" role="alert" hidden></p><button type="submit" class="button primary small">Save changes</button></form></div>
+            <div class="panel"><h3>Change password</h3><form id="password-form" class="form" novalidate><label><span>Current password</span><span class="password-box"><input id="current-password" name="current_password" type="password" data-password autocomplete="current-password" maxlength="128" ><button type="button" data-toggle="current-password" aria-label="Show password"><span data-icon="eye"></span></button></span></label><label><span>New password</span><span class="password-box"><input id="new-password" name="new_password" type="password" data-password autocomplete="new-password" maxlength="128" ><button type="button" data-toggle="new-password" aria-label="Show password"><span data-icon="eye"></span></button></span></label><label><span>Confirm new password</span><span class="password-box"><input id="confirm-new-password" name="confirm_password" type="password" data-password autocomplete="new-password" maxlength="128" ><button type="button" data-toggle="confirm-new-password" aria-label="Show password"><span data-icon="eye"></span></button></span></label><p class="form-error" role="alert" hidden></p><button type="submit" class="button primary small">Change password</button></form></div>
+            <div class="stack-panels">
+              <div class="panel"><h3>Recovery code</h3><p>Resets a forgotten password without email. Generating a new code cancels the old one.</p><button type="button" class="button subtle small" id="regenerate-code"><span data-icon="key-round"></span>Generate new code</button><div id="new-recovery" hidden><code class="recovery-code"></code><button type="button" class="button subtle small" id="copy-new-recovery"><span data-icon="copy"></span>Copy code</button></div></div>
+              <div class="panel danger-zone"><h3>Delete account</h3><p>Removes your profile, conversations, history and documents permanently.</p><button type="button" class="button danger small" id="delete-account"><span data-icon="trash-2"></span>Delete account</button></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form class="form">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-message"></p>
+      <label id="dialog-field"><span id="dialog-label"></span><input id="dialog-input"></label>
+      <p class="form-error" id="dialog-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button subtle small" id="dialog-cancel">Cancel</button><button type="submit" class="button primary small" id="dialog-confirm">Confirm</button></div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" role="status"></div>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
