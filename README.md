@@ -2,7 +2,6 @@
 
 > One Intelligent Workspace. Multiple Specialized Agents.
 
-Windows users: follow [RUN_ME_FIRST.md](RUN_ME_FIRST.md).
 
 ## 1. Overview
 
@@ -116,7 +115,6 @@ flowchart LR
     CS --> DB
 ```
 
-More detail: [docs/architecture.md](docs/architecture.md)
 
 ## 6. The multi-agent system
 
@@ -147,7 +145,6 @@ flowchart TD
 
 The orchestrator skips execution when no tool is needed, falls back visibly when the model fails, records every event and returns the final result. Saving to the database is done by the chat service, not by the agents. A run continues and is saved even if the browser is closed while it works.
 
-More detail: [docs/workflow.md](docs/workflow.md)
 
 ## 9. MCP integration
 
@@ -350,20 +347,29 @@ Chat request (omit `conversation_id` to start a new conversation):
 
 The response contains `conversation_id`, `response`, `status`, `mode`, `plan`, `agents`, `tools`, `events`, `warnings` and `duration_ms`.
 
-## 20. Known limitations
+## 🖥️ Screenshots & Demonstration
 
-- No email service: a forgotten password can only be reset with the recovery code. Without it the account cannot be recovered.
-- Designed for local use over plain HTTP. Sign up reveals whether an email already has an account, and attempt limits reset when the server restarts.
-- Anyone who can read the project folder can read the database and uploaded files; they are not encrypted.
-- Documents and history created by the earlier single-user version are not imported. Upload the documents again.
-- All tool calls are planned before execution, so one tool cannot use another tool's output.
-- Demo mode understands only simple phrasings.
-- Web search depends on public search engines through DDGS and can be rate limited or blocked.
-- Scanned PDFs need OCR, which is not included. Only the first 30,000 characters of a document are read.
-- Documents are not indexed. There is no vector search.
-- Text inside documents or web results could try to steer the model (prompt injection). The tools cannot write or delete anything.
-- Language model answers can be wrong. Check sources and raw tool results.
+| Home Page | Login Page |
+|:---:|:---:|
+| <img src="https://github.com/user-attachments/assets/f226b401-6bc2-45ef-87b0-221740242c7c" width="450"> | <img src="https://github.com/user-attachments/assets/d5cab6d9-3811-4054-b6f3-1d9daa537a6d" width="450"> |
+| **01. NEXUS AI Home Page** | **02. User Login** |
 
+| Workspace Dashboard | AI Assistant |
+|:---:|:---:|
+| <img src="https://github.com/user-attachments/assets/e2a4e1de-dcf0-47da-966b-3344230f075e" width="450"> | <img src="https://github.com/user-attachments/assets/a22c7d07-0d0c-46b4-af6d-46b8387a4c31" width="450"> |
+| **03. Workspace Overview** | **04. Multi-Agent AI Assistant** |
+
+| MCP Tools | Document Management |
+|:---:|:---:|
+| <img src="https://github.com/user-attachments/assets/6584be26-4741-44a2-9c2a-c697337d9ce5" width="450"> | <img src="https://github.com/user-attachments/assets/12ce8d14-9eaf-4293-8bd8-0b881aa69039" width="450"> |
+| **05. MCP Tools Integration** | **06. Document Management** |
+
+| Agent Activity |
+|:---:|
+| <img src="https://github.com/user-attachments/assets/852fb368-8f66-4fb1-b722-07973ff602c2" width="450"> |
+| **07. Agent Execution Activity** |
+
+---
 ## Third party assets
 
 Three.js (MIT), Manrope font (SIL OFL) and Lucide icons (ISC). Licences are in `frontend/assets/licenses/`.
